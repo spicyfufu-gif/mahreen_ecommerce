@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    body {
+        @apply bg-mahreen-bg text-mahreen-text antialiased;
+    }
+
+    ::selection {
+        @apply bg-mahreen-primary text-white;
+    }
+}
+
+@layer components {
+    .mahreen-container {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .mahreen-button {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-mahreen-primary px-6 py-3 text-sm font-bold text-white shadow-[0_14px_32px_rgba(201,143,143,0.24)] transition duration-300 hover:-translate-y-0.5 hover:bg-mahreen-text hover:shadow-[0_18px_42px_rgba(43,38,35,0.18)] focus:outline-none focus:ring-2 focus:ring-mahreen-primary focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-60;
+    }
+
+    .mahreen-button-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border border-mahreen-primary/45 bg-white/75 px-6 py-3 text-sm font-bold text-mahreen-text shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-mahreen-primary hover:bg-white hover:text-mahreen-primary hover:shadow-[0_14px_34px_rgba(43,38,35,0.08)] focus:outline-none focus:ring-2 focus:ring-mahreen-primary focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-60;
+    }
+
+    .mahreen-card {
+        @apply rounded-[1.25rem] border border-mahreen-secondary/80 bg-white shadow-[0_18px_45px_rgba(43,38,35,0.06)] transition duration-300;
+    }
+
+    .mahreen-card-hover {
+        @apply hover:-translate-y-1 hover:border-mahreen-primary/45 hover:shadow-[0_24px_60px_rgba(43,38,35,0.10)];
+    }
+
+    .mahreen-field {
+        @apply rounded-full border-mahreen-secondary bg-white px-4 py-3 text-sm font-semibold text-mahreen-text shadow-sm transition duration-200 placeholder:text-mahreen-text/35 focus:border-mahreen-primary focus:ring-mahreen-primary;
+    }
+
+    .mahreen-alert {
+        @apply rounded-2xl border px-5 py-4 text-sm font-bold shadow-sm;
+    }
+
+    .mahreen-alert-success {
+        @apply border-emerald-200 bg-emerald-50 text-emerald-800;
+    }
+
+    .mahreen-alert-error {
+        @apply border-red-200 bg-red-50 text-red-700;
+    }
+
+    .mahreen-loading {
+        @apply pointer-events-none opacity-70;
+    }
+
+    .mahreen-loading [type='submit'] {
+        @apply relative text-transparent;
+    }
+
+    .mahreen-loading [type='submit']::after {
+        content: '';
+        @apply absolute h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent text-white;
+    }
+
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
